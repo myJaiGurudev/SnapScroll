@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'helvetica neue', helvetica, arial, sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+.main {
+    background: black;
+    color: white;
+    height: 100%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.imgDiv {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+img {
+    height: 200px;
+    width: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.buttonDiv {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.buttonDiv{
+    display:flex;
+    gap:60px;
+    margin:40px;
+}
+
+.prevBtn,
+.nextBtn{
+    position:relative;
+    padding:14px 35px;
+    border:none;
+    border-radius:50px;
+    color:white;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+    overflow:hidden;
+    transition:all 0.4s ease;
+    letter-spacing:1px;
+}
+
+.prevBtn{
+    background:linear-gradient(135deg,#434343,#000000);
+    box-shadow:0 0 15px rgba(255,255,255,0.2);
+}
+
+.prevBtn:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 0 15px rgba(255,255,255,0.3),0 0 40px rgba(255,255,255,0.2);
+}
+
+.prevBtn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+    transition:0.6s;
+}
+
+.prevBtn:hover::before{
+    left:100%;
+}
+
+.nextBtn{
+    background:linear-gradient(135deg,#00c853,#64dd17);
+    box-shadow:0 0 15px rgba(0,255,120,0.4);
+}
+
+.nextBtn:hover{
+    transform:translateY(-5px) scale(1.08);
+    box-shadow:0 0 20px rgba(0,255,120,0.5),0 0 50px rgba(0,255,120,0.6);
+}
+
+.nextBtn::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50px;
+    border:2px solid rgba(255,255,255,0.5);
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:scale(1.2);
+        opacity:0;
+    }
+}
+
+.prevBtn:active,
+.nextBtn:active{
+    transform:scale(0.92);
+}
